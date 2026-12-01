@@ -637,7 +637,10 @@ a{color:inherit; text-decoration:none}
 
   /* ── 방 안 물건 핀 ── */
   var lastPinFocus = null;
-  function roomConf(){ return (DATA && DATA.meta && DATA.meta.room) ? DATA.meta.room : null; }
+  function roomConf(){
+    if (!DATA) return null;
+    return DATA.room || (DATA.meta && DATA.meta.room) || null;
+  }
   function findPin(key){
     var room = roomConf(); if (!room) return null;
     for (var i = 0; i < room.pins.length; i++) if (room.pins[i].key === key) return room.pins[i];
