@@ -113,12 +113,39 @@ a{color:inherit; text-decoration:none}
     linear-gradient(160deg,#FEFBF4 0%,#FCF5E6 42%,#F8EDD4 100%);
   box-shadow:var(--shadow); padding:24px 22px 6px;
 }
-.hero-badge{
-  display:inline-flex; align-items:center; gap:7px; background:rgba(255,255,255,.9);
-  border-radius:999px; padding:8px 14px; font-size:11.5px; font-weight:800; color:#2E6BE6;
-  letter-spacing:.12em; box-shadow:0 2px 8px rgba(25,31,40,.05);
+/* 오늘의 코디 */
+.outfit{
+  flex:1 1 0%; min-width:0; max-width:238px; background:rgba(255,255,255,.93);
+  border:1px solid rgba(255,255,255,.95); border-radius:16px; padding:8px 12px 9px;
+  box-shadow:0 4px 14px rgba(25,31,40,.06); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
 }
-.hero-badge i{width:6px; height:6px; border-radius:50%; background:#FFC53D; display:block}
+.outfit-label{font-size:9.5px; font-weight:800; color:#8B95A1; letter-spacing:.03em; margin-bottom:3px}
+.outfit-text{margin:0; font-size:12.5px; font-weight:800; color:#2F3947; line-height:1.45; letter-spacing:-.02em; word-break:keep-all}
+.outfit-warn{margin:4px 0 0; font-size:11px; font-weight:800; color:#2E6BE6; line-height:1.4; word-break:keep-all}
+.outfit-warn.snow{color:#6B4EF5}
+.outfit.loading .outfit-text{color:#A7B0BA; font-weight:700}
+.outfit.loading .outfit-label{color:#B9C1C9}
+.hero-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap}
+
+/* 오늘·내일 날씨 */
+.wx{
+  flex:none; width:136px; background:rgba(255,255,255,.94); border:1px solid rgba(255,255,255,.95);
+  border-radius:16px; padding:8px 10px 8px; box-shadow:0 4px 14px rgba(25,31,40,.07);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+}
+.wx-label{display:flex; align-items:center; gap:3px; font-size:9.5px; font-weight:800; color:#8B95A1; letter-spacing:.01em; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.wx-day{display:flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:#4E5968; line-height:1.45}
+.wx-day + .wx-day{margin-top:2px}
+.wx-day .ico{font-size:12px; line-height:1; flex:none; width:15px; text-align:center}
+.wx-day .nm{flex:none; color:#8B95A1; font-weight:700; font-size:10px}
+.wx-t{margin-left:auto; white-space:nowrap; letter-spacing:-.01em}
+.wx-t b{color:#191F28; font-weight:800; font-size:11.5px}
+.wx-t i{font-style:normal; color:#A2ABB5; font-weight:700; font-size:10.5px; margin-left:2px}
+.wx.err .wx-t b,.wx.err .wx-t i{color:#B9C1C9}
+.wx-note{display:none; margin-top:4px; font-size:9px; font-weight:700; color:#C05621; letter-spacing:-.01em}
+.wx.err .wx-note{display:block}
+@media (max-width:374px){ .wx{width:124px} }
+
 .hero h1{margin:16px 0 10px; font-size:31px; line-height:1.32; font-weight:800; letter-spacing:-0.035em; white-space:pre-line}
 .hero-sub{margin:0 0 18px; font-size:14.5px; line-height:1.62; color:#6B7684; letter-spacing:-0.01em}
 .hero-chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px}
@@ -129,9 +156,38 @@ a{color:inherit; text-decoration:none}
 }
 .chip span{font-size:14px}
 .hero-art{margin:6px -8px 0; display:flex; justify-content:center}
-.hero-art img{
-  width:100%; max-width:430px; max-height:400px; height:auto; display:block; object-fit:contain;
+
+/* 방 일러스트 + 물건 핀 */
+.room-wrap{width:100%; max-width:430px; margin:0 auto}
+.room{position:relative; width:100%; aspect-ratio:1100 / 1060}
+.room > img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block; pointer-events:none; -webkit-user-select:none; user-select:none}
+.pins{position:absolute; inset:0}
+.pin{
+  position:absolute; width:30px; height:30px; border-radius:50%; transform:translate(-50%,-50%);
+  display:flex; align-items:center; justify-content:center; padding:0;
+  background:rgba(255,255,255,.97); border:1.5px solid #fff;
+  box-shadow:0 4px 12px rgba(92,66,20,.22), 0 1px 3px rgba(0,0,0,.14);
+  transition:transform .16s ease, box-shadow .16s ease;
+  animation:pinIn .34s cubic-bezier(.2,.9,.3,1.3) backwards;
 }
+.pin-ico{font-size:14px; line-height:1; display:block}
+.pin-ico.ico-pp{font-size:14px; font-weight:800; color:#41B23C; letter-spacing:0}
+.pin-n{
+  position:absolute; top:-5px; right:-6px; min-width:16px; height:16px; padding:0 4px; border-radius:9px;
+  background:#191F28; color:#fff; font-size:9px; font-weight:800; line-height:16px; text-align:center;
+  border:1.5px solid #fff;
+}
+@keyframes pinIn{from{opacity:0; transform:translate(-50%,-50%) scale(.4)}to{opacity:1; transform:translate(-50%,-50%) scale(1)}}
+@media (hover:hover){
+  .pin:hover{transform:translate(-50%,-50%) scale(1.12); box-shadow:0 8px 20px rgba(92,66,20,.3), 0 2px 5px rgba(0,0,0,.16)}
+}
+.pin:active{transform:translate(-50%,-50%) scale(.93)}
+.pin:focus-visible{outline:2.5px solid #2E6BE6; outline-offset:2px}
+.room-hint{
+  margin:8px 0 14px; display:flex; align-items:flex-start; justify-content:center; gap:5px;
+  font-size:11px; line-height:1.55; color:#9AA3AD; font-weight:600; letter-spacing:-.01em; text-align:center;
+}
+.room-hint span{display:block}
 
 /* summary */
 .sum-grid{display:grid; grid-template-columns:1fr; gap:10px; margin-bottom:22px}
@@ -222,6 +278,42 @@ a{color:inherit; text-decoration:none}
 .foot{text-align:center; font-size:11.5px; color:#B3BBC3; line-height:1.9; padding:18px 8px 6px}
 .foot b{color:#98A2AC; font-weight:700}
 
+/* ── 물건 팝업 ── */
+.modal{position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:16px; padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.modal[hidden]{display:none !important}
+.modal-back{position:absolute; inset:0; background:rgba(20,25,33,.42); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px); opacity:0; transition:opacity .2s}
+.modal.on .modal-back{opacity:1}
+.sheet{
+  position:relative; width:100%; max-width:540px; max-height:84vh; display:flex; flex-direction:column;
+  background:#fff; border-radius:26px; overflow:hidden; box-shadow:0 30px 70px rgba(15,20,25,.3);
+  opacity:0; transform:translateY(16px) scale(.97); transition:opacity .2s, transform .24s cubic-bezier(.2,.9,.3,1.15);
+}
+.modal.on .sheet{opacity:1; transform:none}
+.sheet-head{display:flex; align-items:center; gap:11px; padding:16px 16px 13px; border-bottom:1px solid var(--line); flex:none}
+.sheet-ico{width:42px; height:42px; border-radius:14px; background:#F2F6FF; display:flex; align-items:center; justify-content:center; font-size:20px; flex:none}
+.sheet-ico .ico-pp{font-size:20px; font-weight:800; color:#41B23C}
+.sheet-t{flex:1; min-width:0}
+.sheet-t h3{margin:0; font-size:16px; font-weight:800; letter-spacing:-.025em; line-height:1.35}
+.sheet-t p{margin:3px 0 0; font-size:11.5px; font-weight:700; color:#9AA3AD; letter-spacing:-.01em}
+.sheet-x{flex:none; width:34px; height:34px; border-radius:50%; background:#F2F4F6; color:#6B7684; font-size:19px; font-weight:500; line-height:1; display:flex; align-items:center; justify-content:center}
+.sheet-x:active{background:#E7EAEE}
+.sheet-body{overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; background:#F6F7F9; padding:12px 12px 16px}
+.prow{background:#fff; border-radius:16px; padding:13px 14px; box-shadow:0 1px 3px rgba(25,31,40,.05); margin-bottom:9px}
+.prow:last-child{margin-bottom:0}
+.prow-h{display:flex; align-items:flex-start; gap:10px}
+.prow-main{flex:1; min-width:0}
+.prow-title{margin:0; font-size:14px; font-weight:800; line-height:1.45; letter-spacing:-.02em; word-break:break-word}
+.prow.done .prow-title{color:#A7B0BA; text-decoration:line-through}
+.prow-detail{margin:9px 0 0; padding:10px 12px; background:#F8F9FB; border-radius:11px; font-size:12.5px; line-height:1.68; color:#4E5968; white-space:pre-line; letter-spacing:-.01em; word-break:break-word}
+.prow .chk{margin-top:1px}
+.pempty{padding:40px 10px; text-align:center; color:#9AA3AD; font-size:13px}
+@media (max-width:480px){
+  .modal{padding:10px; padding-top:calc(10px + env(safe-area-inset-top))}
+  .sheet{max-height:88vh}
+  .sheet-head{padding:14px 14px 12px}
+  .sheet-body{padding:10px 10px 14px}
+}
+
 /* 데스크톱 */
 @media (min-width:900px){
   .wrap{padding:28px 32px 80px}
@@ -231,7 +323,15 @@ a{color:inherit; text-decoration:none}
   .hero h1{font-size:40px; margin-top:20px}
   .hero-sub{font-size:15.5px; max-width:420px}
   .hero-art{margin:0}
-  .hero-art img{max-width:500px; max-height:390px}
+  .room-wrap{max-width:420px}
+  .hero-top{gap:14px; flex-wrap:nowrap}
+  .outfit{max-width:280px; padding:10px 14px 11px}
+  .outfit-text{font-size:13px}
+  .outfit-warn{font-size:11.5px}
+  .wx{width:154px}
+  .pin{width:32px; height:32px}
+  .pin-ico{font-size:16px}
+  .pin-ico.ico-pp{font-size:16px}
   .sum-grid{grid-template-columns:repeat(4,1fr); gap:14px}
   .filter{margin:0 -32px; padding-left:32px; padding-right:32px}
   .tabs{width:fit-content; margin:0 auto}
@@ -273,7 +373,7 @@ a{color:inherit; text-decoration:none}
         <div class="brand-title" id="brandTitle">동진피클 비서실</div>
       </div>
       <div class="topbar-side">
-        <div class="pill-date" id="datePill">12월 1일 화요일</div>
+        <div class="pill-date" id="datePill"><b>오늘</b></div>
         <button class="icon-btn" id="lockBtn" aria-label="잠금">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10.5" width="16" height="10" rx="2.6"/><path d="M8 10.5V7.6a4 4 0 1 1 8 0v2.9"/></svg>
         </button>
@@ -282,14 +382,32 @@ a{color:inherit; text-decoration:none}
 
     <section class="hero">
       <div class="hero-copy">
-        <div class="hero-badge"><i></i><span id="heroBadge">TUESDAY · 12 / 01</span></div>
+        <div class="hero-top">
+          <div class="outfit loading" id="outfit">
+            <div class="outfit-label">👕 오늘의 코디</div>
+            <p class="outfit-text" id="outfitText">날씨를 불러오는 중…</p>
+            <p class="outfit-warn" id="outfitWarn" hidden></p>
+          </div>
+          <div class="wx" id="wx" aria-live="polite" title="개봉동 오늘·내일 날씨">
+            <div class="wx-label">📍 개봉동</div>
+            <div class="wx-day"><span class="ico" data-wico="0">☀️</span><span class="nm">오늘</span><span class="wx-t"><b data-whi="0">–°</b><i data-wlo="0">–°</i></span></div>
+            <div class="wx-day"><span class="ico" data-wico="1">🌤️</span><span class="nm">내일</span><span class="wx-t"><b data-whi="1">–°</b><i data-wlo="1">–°</i></span></div>
+            <div class="wx-note" id="wxNote">날씨를 불러오지 못했어요</div>
+          </div>
+        </div>
         <h1 id="heroTitle">동진 님, 오늘도
 제가 챙겨둘게요</h1>
         <p class="hero-sub" id="heroSub"></p>
         <div class="hero-chips" id="heroChips"></div>
       </div>
       <div class="hero-art">
-        <img src="assets/hero-room.webp" alt="초록 ㅍ 비서가 방에서 일하는 3D 일러스트" width="1090" height="1034" loading="eager" decoding="async">
+        <div class="room-wrap">
+          <div class="room" id="room">
+            <img src="assets/hero-room.webp" alt="초록 ㅍ 비서가 일하는 3D 방 — 물건마다 핀을 눌러 그 자리의 일을 볼 수 있어요" width="1100" height="1060" loading="eager" decoding="async">
+            <div class="pins" id="roomPins"></div>
+          </div>
+          <p class="room-hint"><span>👆</span><span id="roomHint">방 안의 물건을 누르면 그 자리의 일만 팝업으로 볼 수 있어요</span></p>
+        </div>
       </div>
     </section>
 
@@ -311,6 +429,22 @@ a{color:inherit; text-decoration:none}
 
     <div id="sections" class="sec-grid"></div>
     <p class="foot">노션 <b>동진피클 대시보드</b> · <b>Schedule (1)</b> · <b>블로그 발행 로그</b> 기준<br><span id="genAt"></span></p>
+  </div>
+
+  <!-- 물건 팝업 -->
+  <div class="modal" id="pinModal" hidden>
+    <div class="modal-back" data-close="1"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <div class="sheet-ico" id="sheetIco">📚</div>
+        <div class="sheet-t">
+          <h3 id="sheetTitle">영역</h3>
+          <p id="sheetSub"></p>
+        </div>
+        <button class="sheet-x" id="sheetClose" aria-label="닫기">×</button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
   </div>
 </div>
 
@@ -441,14 +575,17 @@ a{color:inherit; text-decoration:none}
     return html;
   }
 
-  function render(){
+  function paintCounts(){
     var c = counts();
     document.getElementById("cAll").textContent = c.all;
     document.getElementById("cGreen").textContent = c.green;
     document.getElementById("cYellow").textContent = c.yellow;
     document.getElementById("cSched").textContent = c.sched;
     document.getElementById("cTodo").textContent = c.todo;
+  }
 
+  function render(){
+    paintCounts();
     var html = "", shown = 0;
     DATA.sections.forEach(function(sec){
       var list = DATA.items.filter(function(it){ return it.sec === sec.key && visible(it); });
@@ -487,15 +624,170 @@ a{color:inherit; text-decoration:none}
   function renderStatic(){
     var m = DATA.meta;
     document.getElementById("heroTitle").textContent = m.heroTitle;
-    document.getElementById("heroBadge").textContent = m.heroBadge;
     document.getElementById("heroSub").textContent =
       "진행 중 트랙 " + DATA.items.length + "개, 다가오는 일정 " + counts().sched + "건, 확인 대기 " + counts().todo + "건을 한 장에 모았어요.";
     document.getElementById("heroChips").innerHTML = m.chips.map(function(ch){
       return '<div class="chip"><span>' + ch.icon + '</span>' + esc(ch.text) + '</div>';
     }).join("");
-    var t = new Date(m.today + "T00:00:00+09:00");
-    document.getElementById("datePill").innerHTML = "<b>12월 " + t.getDate() + "일 " + WEEK[t.getDay()] + "요일</b>";
+    var now = new Date();
+    document.getElementById("datePill").innerHTML =
+      "<b>" + (now.getMonth() + 1) + "월 " + now.getDate() + "일 " + WEEK[now.getDay()] + "요일</b>";
     document.getElementById("genAt").textContent = m.generatedLabel;
+  }
+
+  /* ── 방 안 물건 핀 ── */
+  var lastPinFocus = null;
+  function roomConf(){ return (DATA && DATA.meta && DATA.meta.room) ? DATA.meta.room : null; }
+  function findPin(key){
+    var room = roomConf(); if (!room) return null;
+    for (var i = 0; i < room.pins.length; i++) if (room.pins[i].key === key) return room.pins[i];
+    return null;
+  }
+  function pinItems(p){
+    var list;
+    if (p.mode === "schedule"){
+      list = DATA.items.filter(function(it){ return !!it.date; }).slice();
+      list.sort(function(a,b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+      return list;
+    }
+    var keys = p.sections || [];
+    list = DATA.items.filter(function(it){ return keys.indexOf(it.sec) >= 0; });
+    var order = DATA.sections.map(function(s){ return s.key; });
+    list.sort(function(a,b){ return order.indexOf(a.sec) - order.indexOf(b.sec); });
+    return list;
+  }
+  function renderPins(){
+    var room = roomConf(); if (!room) return;
+    var hint = document.getElementById("roomHint");
+    if (hint && room.hint) hint.textContent = room.hint;
+    document.getElementById("roomPins").innerHTML = room.pins.map(function(p, i){
+      var n = pinItems(p).length;
+      var ico = p.key === "mascot"
+        ? '<span class="pin-ico ico-pp">' + esc(p.icon) + '</span>'
+        : '<span class="pin-ico">' + p.icon + '</span>';
+      return '<button class="pin" data-pin="' + esc(p.key) + '" style="left:' + p.left + '%;top:' + p.top + '%;animation-delay:' + (90 + i * 70) + 'ms" aria-label="' + esc(p.label) + ' — ' + n + '건 보기" aria-haspopup="dialog">' + ico + '<span class="pin-n">' + n + '</span></button>';
+    }).join("");
+  }
+  function prowHTML(it){
+    var badgeCls = it.status === "green" ? "g" : it.status === "yellow" ? "y" : "b";
+    var dd = it.date ? dday(it.date) : null;
+    var meta = '<span class="cat ' + diagClass(it.sec) + '">' + esc(it.cat) + '</span>';
+    if (dd) meta += '<span class="date">' + esc(dd) + ' · ' + esc(it.meta || "") + '</span>';
+    else if (it.meta) meta += '<span class="date">' + esc(it.meta) + '</span>';
+    meta += '<span class="badge ' + badgeCls + '"><i></i>' + esc(it.badge) + '</span>';
+    var chk = it.check
+      ? '<button class="chk' + (checks[it.id] ? " done" : "") + '" data-chk="' + it.id + '" aria-label="확인 완료 표시" aria-pressed="' + (checks[it.id] ? "true" : "false") + '"></button>'
+      : "";
+    var links = "";
+    if (it.links && it.links.length){
+      links = '<div class="detail-links">' + it.links.map(function(l){
+        return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' ↗</a>';
+      }).join("") + '</div>';
+    }
+    return '<article class="prow' + (checks[it.id] ? " done" : "") + '" data-row="' + it.id + '">' +
+      '<div class="prow-h">' + chk + '<div class="prow-main"><h4 class="prow-title">' + esc(it.title) + '</h4><div class="row-meta">' + meta + '</div></div></div>' +
+      '<p class="prow-detail">' + esc(it.detail || "상세 메모가 아직 없습니다.") + '</p>' + links + '</article>';
+  }
+  function openPin(key){
+    var p = findPin(key); if (!p) return;
+    var items = pinItems(p);
+    var ico = document.getElementById("sheetIco");
+    ico.innerHTML = p.key === "mascot" ? '<span class="ico-pp">' + esc(p.icon) + '</span>' : p.icon;
+    document.getElementById("sheetTitle").textContent = p.title;
+    document.getElementById("sheetSub").textContent = p.label + " · " + items.length + "건";
+    document.getElementById("sheetBody").innerHTML = items.length
+      ? items.map(prowHTML).join("")
+      : '<div class="pempty">이 자리에 담긴 항목이 아직 없습니다.</div>';
+    lastPinFocus = document.activeElement;
+    var m = document.getElementById("pinModal");
+    m.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(function(){ m.classList.add("on"); });
+    setTimeout(function(){ document.getElementById("sheetClose").focus(); }, 80);
+  }
+  function closePin(){
+    var m = document.getElementById("pinModal");
+    if (!m || m.hidden) return;
+    m.classList.remove("on");
+    m.hidden = true;
+    document.body.style.overflow = "";
+    if (lastPinFocus && lastPinFocus.focus) { try { lastPinFocus.focus(); } catch(e){} }
+    render();
+  }
+  function toggleCheck(id){
+    checks[id] = !checks[id];
+    try { localStorage.setItem(LS_CHECK, JSON.stringify(checks)); } catch(e){}
+    Array.prototype.forEach.call(document.querySelectorAll('[data-row="' + id + '"]'), function(r){
+      r.classList.toggle("done", !!checks[id]);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-chk="' + id + '"]'), function(b){
+      b.classList.toggle("done", !!checks[id]);
+      b.setAttribute("aria-pressed", checks[id] ? "true" : "false");
+    });
+    paintCounts();
+  }
+
+  /* ── 날씨 · 오늘의 코디 ── */
+  var WX_URL = "https://api.open-meteo.com/v1/forecast?latitude=37.49&longitude=126.85&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=2";
+  var WX_ICON = {0:"☀️",1:"🌤️",2:"⛅",3:"☁️",45:"🌫️",48:"🌫️",51:"🌦️",53:"🌦️",55:"🌦️",56:"🌧️",57:"🌧️",61:"🌧️",63:"🌧️",65:"🌧️",66:"🌨️",67:"🌨️",71:"❄️",73:"❄️",75:"❄️",77:"🌨️",80:"🌦️",81:"🌧️",82:"⛈️",85:"🌨️",86:"🌨️",95:"⛈️",96:"⛈️",99:"⛈️"};
+  var SNOW_CODES = [66,67,71,73,75,77,85,86];
+  var RAIN_CODES = [51,53,55,56,57,61,63,65,80,81,82,95,96,99];
+  function outfitFor(hi, lo){
+    var s;
+    if (hi <= 3) s = "패딩에 목도리·장갑까지 단단히";
+    else if (hi <= 8) s = "두꺼운 코트에 목도리, 따뜻한 이너";
+    else if (hi <= 12) s = "코트나 두꺼운 자켓 한 겹";
+    else if (hi <= 17) s = "자켓·가디건 걸치기 좋은 날";
+    else if (hi <= 21) s = "얇은 겉옷 한 장이면 충분";
+    else if (hi <= 26) s = "긴팔 셔츠나 얇은 니트";
+    else s = "반팔·린넨처럼 가벼운 옷";
+    if (lo != null && hi - lo >= 10) s += " · 일교차 커요";
+    return s;
+  }
+  function warnFor(code, pop){
+    if (SNOW_CODES.indexOf(code) >= 0) return { cls: "snow", text: "☃️ 눈 소식 있으니 우산·미끄럼 조심" };
+    if (RAIN_CODES.indexOf(code) >= 0) return { cls: "", text: "☂️ 비 소식 있으니 우산 챙기세요" };
+    if (pop != null && pop >= 50) return { cls: "", text: "☂️ 비 올 수 있으니 우산 챙기세요" };
+    return null;
+  }
+  function setWxRow(i, icon, hi, lo){
+    var a = document.querySelector('[data-wico="' + i + '"]'); if (a) a.textContent = icon;
+    var b = document.querySelector('[data-whi="' + i + '"]'); if (b) b.textContent = hi + "°";
+    var c = document.querySelector('[data-wlo="' + i + '"]'); if (c) c.textContent = lo + "°";
+  }
+  function setOutfit(text, warn){
+    var box = document.getElementById("outfit");
+    if (!box) return;
+    box.classList.remove("loading");
+    document.getElementById("outfitText").textContent = text;
+    var w = document.getElementById("outfitWarn");
+    if (warn){ w.textContent = warn.text; w.className = "outfit-warn" + (warn.cls ? " " + warn.cls : ""); w.hidden = false; }
+    else { w.hidden = true; w.textContent = ""; }
+  }
+  function loadWeather(){
+    var wx = document.getElementById("wx"); if (!wx) return;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ try { if (ctrl) ctrl.abort(); } catch(e){} }, 9000);
+    fetch(WX_URL, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(j){
+        clearTimeout(timer);
+        var d = j && j.daily;
+        if (!d || !d.time || !d.time.length || !d.temperature_2m_max) throw new Error("empty");
+        for (var i = 0; i < 2 && i < d.time.length; i++){
+          setWxRow(i, WX_ICON[d.weather_code[i]] || "🌡️", Math.round(d.temperature_2m_max[i]), Math.round(d.temperature_2m_min[i]));
+        }
+        wx.classList.remove("err");
+        wx.setAttribute("title", "개봉동 · Open-Meteo · 최고/최저 (" + d.time[0] + " 기준)");
+        var hi = Math.round(d.temperature_2m_max[0]), lo = Math.round(d.temperature_2m_min[0]);
+        var pop = d.precipitation_probability_max ? d.precipitation_probability_max[0] : null;
+        setOutfit(outfitFor(hi, lo), warnFor(d.weather_code[0], pop));
+      })
+      .catch(function(){
+        clearTimeout(timer);
+        wx.classList.add("err");
+        setOutfit("날씨를 못 불러와 기온을 확인하고 겉옷을 골라 주세요", null);
+      });
   }
 
   function showApp(data){
@@ -503,9 +795,12 @@ a{color:inherit; text-decoration:none}
     renderStatic();
     renderSummary();
     render();
+    renderPins();
     document.getElementById("lock").hidden = true;
     document.getElementById("app").hidden = false;
     document.body.style.overflow = "";
+    loadWeather();
+    if (!showApp.wxTimer) showApp.wxTimer = setInterval(function(){ if (DATA) loadWeather(); }, 30 * 60 * 1000);
   }
 
   /* ── 잠금/해제 ── */
@@ -582,22 +877,29 @@ a{color:inherit; text-decoration:none}
   });
   document.getElementById("sections").addEventListener("click", function(ev){
     var chk = ev.target.closest("[data-chk]");
-    if (chk){
-      var id = chk.dataset.chk;
-      checks[id] = !checks[id];
-      try { localStorage.setItem(LS_CHECK, JSON.stringify(checks)); } catch(e){}
-      chk.classList.toggle("done", !!checks[id]);
-      chk.setAttribute("aria-pressed", checks[id] ? "true" : "false");
-      var row = document.querySelector('[data-row="' + id + '"]');
-      if (row) row.classList.toggle("done", !!checks[id]);
-      return;
-    }
+    if (chk){ toggleCheck(chk.dataset.chk); return; }
     var op = ev.target.closest("[data-open]");
     if (op){
       var oid = op.dataset.open;
       openIds[oid] = !openIds[oid];
       render();
       return;
+    }
+  });
+
+  document.getElementById("roomPins").addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-pin]");
+    if (b) openPin(b.dataset.pin);
+  });
+  document.getElementById("pinModal").addEventListener("click", function(ev){
+    if (ev.target.closest("[data-close]") || ev.target.closest("#sheetClose")) { closePin(); return; }
+    var chk = ev.target.closest("[data-chk]");
+    if (chk) toggleCheck(chk.dataset.chk);
+  });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape" || ev.key === "Esc"){
+      var m = document.getElementById("pinModal");
+      if (m && !m.hidden) closePin();
     }
   });
 
