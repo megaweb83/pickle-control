@@ -756,7 +756,7 @@ a{color:inherit; text-decoration:none}
   function setWxRow(i, icon, hi, lo){
     var a = document.querySelector('[data-wico="' + i + '"]'); if (a) a.textContent = icon;
     var b = document.querySelector('[data-whi="' + i + '"]'); if (b) b.textContent = hi + "°";
-    var c = document.querySelector('[data-wlo="' + i + '"]'); if (c) c.textContent = lo + "°";
+    var c = document.querySelector('[data-wlo="' + i + '"]'); if (c) c.textContent = "/ " + lo + "°";
   }
   function setOutfit(text, warn){
     var box = document.getElementById("outfit");
