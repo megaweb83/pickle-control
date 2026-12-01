@@ -292,8 +292,8 @@ a{color:inherit; text-decoration:none}
       </div>
       <div class="hero-art">
         <picture>
-          <source srcset="assets/hero-room.webp" type="image/webp">
-          <img src="assets/hero-room.jpg" alt="초록 ㅍ 비서가 방에서 일하는 3D 일러스트" width="1000" height="1000">
+          <source srcset="https://raw.githubusercontent.com/megaweb83/pickle-control/main/assets/hero-room.webp" type="image/webp">
+          <img src="https://raw.githubusercontent.com/megaweb83/pickle-control/main/assets/hero-room.jpg" alt="초록 ㅍ 비서가 방에서 일하는 3D 일러스트" width="1000" height="1000">
         </picture>
       </div>
     </section>
@@ -358,7 +358,7 @@ a{color:inherit; text-decoration:none}
   }
   async function loadBlob(){
     if (blob) return blob;
-    var res = await fetch("data.enc.json", { cache: "no-store" });
+    var res = await fetch("https://raw.githubusercontent.com/megaweb83/pickle-control/main/data.enc.json", { cache: "no-store" });
     if (!res.ok) throw new Error("데이터를 불러오지 못했습니다 (" + res.status + ")");
     blob = await res.json();
     return blob;
