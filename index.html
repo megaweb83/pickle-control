@@ -182,6 +182,7 @@ a{color:inherit; text-decoration:none}
   .pin:hover{transform:translate(-50%,-50%) scale(1.12); box-shadow:0 8px 20px rgba(92,66,20,.3), 0 2px 5px rgba(0,0,0,.16)}
 }
 .pin:active{transform:translate(-50%,-50%) scale(.93)}
+.pin::before{content:""; position:absolute; inset:-7px; border-radius:50%}
 .pin:focus-visible{outline:2.5px solid #2E6BE6; outline-offset:2px}
 .room-hint{
   margin:8px 0 14px; display:flex; align-items:flex-start; justify-content:center; gap:5px;
