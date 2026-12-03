@@ -95,10 +95,22 @@ a{color:inherit; text-decoration:none}
 .brand-title{font-size:18px; font-weight:800; letter-spacing:-0.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .topbar-side{display:flex; align-items:center; gap:8px; flex:none}
 .pill-date{
-  background:#fff; border-radius:999px; padding:9px 14px; font-size:12.5px; font-weight:700; color:var(--ink2);
-  box-shadow:var(--shadow); white-space:nowrap;
+  display:inline-flex; align-items:center; gap:6px;
+  background:#fff; border-radius:999px; padding:9px 11px; font-size:12.5px; font-weight:700; color:var(--ink2);
+  box-shadow:var(--shadow); white-space:nowrap; letter-spacing:-.01em;
+  transition:transform .12s ease, box-shadow .16s ease, background .16s ease;
 }
 .pill-date b{color:var(--ink); font-weight:800}
+.pill-date .pd-ico{width:13px; height:13px; flex:none; color:#6B7684}
+.pill-date .pd-cal{margin-left:1px; font-size:10px; font-weight:900; color:#A7B0BA; line-height:1; padding-bottom:1px}
+.pill-date:active{transform:scale(.955); background:#F7F8FA}
+.pill-date:focus-visible{outline:2.5px solid #2E6BE6; outline-offset:2px}
+@media (hover:hover){ .pill-date:hover{box-shadow:0 5px 16px rgba(25,31,40,.11)} }
+@media (max-width:430px){
+  .brand-title{font-size:16.5px}
+  .pill-date{font-size:12px; padding:8px 10px 8px 9px; gap:4px}
+  .pill-date .pd-ico{width:12px; height:12px}
+}
 .icon-btn{
   width:38px; height:38px; border-radius:50%; background:#fff; box-shadow:var(--shadow);
   display:flex; align-items:center; justify-content:center; color:var(--ink2);
@@ -362,6 +374,95 @@ a{color:inherit; text-decoration:none}
   .sheet-body{padding:10px 10px 14px}
 }
 
+/* ── 12월 달력 팝업 ── */
+.cal-sheet{max-width:520px; max-height:88vh}
+.cal-sheet .sheet-head{padding:15px 16px 12px; background:#fff}
+.cal-scroll{flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; background:#fff}
+.cal-wrap{padding:12px 13px 13px}
+.cal-dow{display:grid; grid-template-columns:repeat(7,1fr); gap:2px; margin-bottom:5px}
+.cal-dow span{text-align:center; font-size:10.5px; font-weight:800; color:#A7B0BA; letter-spacing:.02em}
+.cal-dow span:first-child{color:#DB8A8A}
+.cal-dow span:last-child{color:#7BA4DC}
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:2px}
+.cal-cell{
+  position:relative; aspect-ratio:1 / 1; min-height:34px; border-radius:11px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  background:transparent; transition:background .12s ease, transform .1s ease;
+}
+.cal-cell .cn{font-size:13.5px; font-weight:700; color:#3B4452; line-height:1; letter-spacing:-.02em}
+.cal-cell.is-empty{pointer-events:none}
+.cal-cell.sun .cn{color:#DB8A8A}
+.cal-cell.sat .cn{color:#7BA4DC}
+.cal-cell.has-ev{background:#F6F8FA}
+.cal-cell .cdots{display:flex; gap:2.5px; height:5px; align-items:center}
+.cal-cell .cd{width:5px; height:5px; border-radius:50%; display:block}
+.cd.k-done{background:#2FCB8B}
+.cd.k-todo{background:#FFB53D}
+.cd.k-deadline{background:#F2593F}
+.cd.k-issue{background:#6B4EF5}
+.cd.k-schedule{background:#4C89F5}
+.cal-cell.is-today.has-ev{background:#EFFBF3}
+.cal-cell.is-today .cn{color:#0C9A66}
+.cal-cell.is-today::after{content:""; position:absolute; inset:0; border:1.5px solid #A7DE97; border-radius:11px; pointer-events:none}
+.cal-cell.is-sel{background:#191F28}
+.cal-cell.is-sel .cn{color:#fff}
+.cal-cell.is-sel .cd{box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+.cal-cell.is-sel::after{border-color:#191F28}
+.cal-cell:active{transform:scale(.94)}
+.cal-legend{display:flex; flex-wrap:wrap; gap:10px; padding:10px 3px 2px; font-size:10.5px; font-weight:700; color:#96A0AA; letter-spacing:-.01em}
+.cal-legend i{width:6px; height:6px; border-radius:50%; display:inline-block; margin-right:4px; vertical-align:1px}
+.cal-day{border-top:1px solid var(--line); background:#F6F7F9; min-height:120px}
+.cal-day-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:13px 17px 8px}
+.cal-day-head b{font-size:14px; font-weight:800; letter-spacing:-.02em}
+.cal-day-head b em{font-style:normal; font-size:11px; font-weight:800; color:#0C9A66; margin-left:5px; vertical-align:1px}
+.cal-day-head span{font-size:11px; font-weight:700; color:#9AA3AD; flex:none}
+.cal-list{padding:0 12px 16px}
+.cal-item{
+  display:flex; gap:9px; align-items:flex-start; position:relative;
+  background:#fff; border-radius:14px; padding:11px 12px; margin-bottom:8px;
+  box-shadow:0 1px 3px rgba(25,31,40,.05); border-left:3px solid #E5E8EC;
+  transition:background .14s ease;
+}
+.cal-item:last-child{margin-bottom:0}
+a.cal-item:active{background:#F4F6F8}
+.cal-item.k-done{border-left-color:#2FCB8B}
+.cal-item.k-todo{border-left-color:#FFB53D}
+.cal-item.k-deadline{border-left-color:#F2593F}
+.cal-item.k-issue{border-left-color:#6B4EF5}
+.cal-item.k-schedule{border-left-color:#4C89F5}
+.ci-time{flex:none; width:42px; font-size:11px; font-weight:800; color:#6B7684; letter-spacing:-.02em; padding-top:2px; font-variant-numeric:tabular-nums}
+.ci-main{flex:1; min-width:0; display:flex; flex-direction:column; gap:5px}
+.ci-title{font-size:13.5px; font-weight:700; color:#191F28; line-height:1.4; letter-spacing:-.02em; word-break:keep-all}
+.ci-tags{display:flex; flex-wrap:wrap; align-items:center; gap:5px}
+.ci-tags .cat{font-size:10.5px; padding:3px 7px; border-radius:6px; font-weight:700}
+.ci-tags .badge{font-size:10.5px; padding:3px 7px; border-radius:6px; font-weight:800}
+.badge.k-done{background:#E6F8EF; color:#0C9A66}
+.badge.k-todo{background:#FFF3DF; color:#B86E00}
+.badge.k-deadline{background:#FFECEC; color:#D93838}
+.badge.k-issue{background:#F0ECFF; color:#6B4EF5}
+.badge.k-schedule{background:#E8F1FF; color:#2E6BE6}
+.ci-note{font-style:normal; font-size:10.5px; font-weight:700; color:#A7B0BA}
+.ci-go{flex:none; width:14px; height:14px; color:#C3CAD1; margin-top:3px}
+.ci-go svg{width:13px; height:13px}
+.cal-empty{padding:30px 10px; text-align:center; color:#9AA3AD; font-size:12.5px; margin:0; font-weight:600}
+.cal-routines{margin-top:14px}
+.cal-routines .cr-h{margin:0 4px 6px; font-size:10.5px; font-weight:800; color:#A7B0BA; letter-spacing:.03em}
+.cal-routine{
+  display:flex; align-items:center; gap:8px; padding:9px 11px; margin-bottom:6px;
+  background:#fff; border-radius:11px; border:1px dashed #E1E6EA;
+}
+.cr-time{flex:none; width:64px; font-size:10.5px; font-weight:800; color:#8B95A1; letter-spacing:-.02em}
+.cr-label{flex:1; min-width:0; font-size:12px; font-weight:700; color:#4E5968; letter-spacing:-.01em}
+.cr-go{flex:none; width:12px; height:12px; color:#C9D0D6}
+.cr-go svg{width:12px; height:12px}
+@media (max-width:480px){
+  .cal-sheet{max-height:89vh}
+  .cal-wrap{padding:11px 10px 12px}
+  .cal-cell{min-height:33px}
+  .cal-day-head{padding:12px 15px 7px}
+  .cal-list{padding:0 10px 14px}
+}
+
 /* 데스크톱 */
 @media (min-width:900px){
   .wrap{padding:28px 32px 80px}
@@ -421,7 +522,11 @@ a{color:inherit; text-decoration:none}
         <div class="brand-title" id="brandTitle">동진피클 비서실</div>
       </div>
       <div class="topbar-side">
-        <div class="pill-date" id="datePill"><b>오늘</b></div>
+        <button class="pill-date" id="datePill" type="button" aria-haspopup="dialog" aria-label="12월 달력 열기">
+          <svg class="pd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="8.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <b id="datePillText">오늘</b>
+          <span class="pd-cal" aria-hidden="true">▾</span>
+        </button>
         <button class="icon-btn" id="lockBtn" aria-label="잠금">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10.5" width="16" height="10" rx="2.6"/><path d="M8 10.5V7.6a4 4 0 1 1 8 0v2.9"/></svg>
         </button>
@@ -514,6 +619,38 @@ a{color:inherit; text-decoration:none}
         <button class="sheet-x" id="sheetClose" aria-label="닫기">×</button>
       </div>
       <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
+
+  <!-- 12월 달력 팝업 -->
+  <div class="modal" id="calModal" hidden>
+    <div class="modal-back" data-calclose="1"></div>
+    <div class="sheet cal-sheet" role="dialog" aria-modal="true" aria-labelledby="calTitle">
+      <div class="sheet-head">
+        <div class="sheet-ico" aria-hidden="true">🗓️</div>
+        <div class="sheet-t">
+          <h3 id="calTitle">2026년 12월</h3>
+          <p id="calSub">날짜를 누르면 그날 할 일과 이슈가 보여요</p>
+        </div>
+        <button class="sheet-x" id="calClose" aria-label="달력 닫기">×</button>
+      </div>
+      <div class="cal-scroll" id="calScroll">
+        <div class="cal-wrap">
+          <div class="cal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div class="cal-grid" id="calGrid" role="grid" aria-label="2026년 12월 달력"></div>
+          <div class="cal-legend" aria-hidden="true">
+            <span><i class="cd k-deadline"></i>마감</span>
+            <span><i class="cd k-todo"></i>할 일</span>
+            <span><i class="cd k-issue"></i>확인·심사</span>
+            <span><i class="cd k-schedule"></i>일정</span>
+            <span><i class="cd k-done"></i>완료</span>
+          </div>
+        </div>
+        <div class="cal-day" id="calDay">
+          <div class="cal-day-head"><b id="calDayLabel">12월 3일 목요일</b><span id="calDayCount"></span></div>
+          <div class="cal-list" id="calList"></div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -708,8 +845,12 @@ a{color:inherit; text-decoration:none}
       return '<div class="chip"><span>' + ch.icon + '</span>' + esc(ch.text) + '</div>';
     }).join("");
     var now = new Date();
-    document.getElementById("datePill").innerHTML =
-      "<b>" + (now.getMonth() + 1) + "월 " + now.getDate() + "일 " + WEEK[now.getDay()] + "요일</b>";
+    var cal = DATA.calendar || null;
+    var baseDate = cal && cal.today ? new Date(cal.today + "T00:00:00+09:00") : now;
+    var pillText = document.getElementById("datePillText");
+    if (pillText) pillText.textContent = (baseDate.getMonth() + 1) + "월 " + baseDate.getDate() + "일 " + WEEK[baseDate.getDay()] + "요일";
+    var pill = document.getElementById("datePill");
+    if (pill) pill.setAttribute("aria-label", (baseDate.getMonth() + 1) + "월 " + baseDate.getDate() + "일 " + WEEK[baseDate.getDay()] + "요일 · 달력 열기");
     document.getElementById("genAt").textContent = m.generatedLabel;
   }
 
@@ -795,6 +936,119 @@ a{color:inherit; text-decoration:none}
     if (lastPinFocus && lastPinFocus.focus) { try { lastPinFocus.focus(); } catch(e){} }
     render();
   }
+  /* ── 12월 달력 팝업 ── */
+  var calSel = null, lastCalFocus = null;
+  var KIND_LABEL = { done: "완료", todo: "할 일", deadline: "마감", issue: "확인·심사", schedule: "일정" };
+
+  function calConf(){ return DATA && DATA.calendar ? DATA.calendar : null; }
+  function todayISO(){
+    var n = new Date();
+    return n.getFullYear() + "-" + pad2(n.getMonth() + 1) + "-" + pad2(n.getDate());
+  }
+  function calDateLabel(ds){
+    var d = new Date(ds + "T00:00:00+09:00");
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + WEEK[d.getDay()] + "요일";
+  }
+  function calEvents(ds){
+    var c = calConf(); if (!c || !c.events) return [];
+    return c.events.filter(function(e){ return e.date === ds; }).sort(function(a, b){
+      var ta = a.time || "99:99", tb = b.time || "99:99";
+      return ta === tb ? 0 : (ta < tb ? -1 : 1);
+    });
+  }
+  function calRoutines(ds){
+    var c = calConf(); if (!c || !c.routines) return [];
+    var d = new Date(ds + "T00:00:00+09:00").getDay();
+    return c.routines.filter(function(r){ return (r.days || []).indexOf(d) >= 0; });
+  }
+  function calGridHTML(){
+    var c = calConf(); if (!c) return "";
+    var y = +c.month.slice(0, 4), mo = +c.month.slice(5, 7);
+    var lead = new Date(y, mo - 1, 1).getDay();
+    var days = new Date(y, mo, 0).getDate();
+    var html = "", i, d, ds, evs, cls, dots, dow;
+    for (i = 0; i < lead; i++) html += '<span class="cal-cell is-empty" aria-hidden="true"></span>';
+    for (d = 1; d <= days; d++){
+      ds = c.month + "-" + pad2(d);
+      evs = calEvents(ds);
+      cls = "cal-cell";
+      dow = (lead + d - 1) % 7;
+      if (dow === 0) cls += " sun";
+      if (dow === 6) cls += " sat";
+      if (evs.length) cls += " has-ev";
+      if (ds === c.today) cls += " is-today";
+      if (ds === calSel) cls += " is-sel";
+      dots = "";
+      for (i = 0; i < evs.length && i < 3; i++) dots += '<i class="cd k-' + esc(evs[i].kind) + '"></i>';
+      html += '<button type="button" class="' + cls + '" role="gridcell" data-cdate="' + ds + '" aria-label="' + calDateLabel(ds) + ' · 일정 ' + evs.length + '건"' +
+        ' aria-selected="' + (ds === calSel ? "true" : "false") + '">' +
+        '<span class="cn">' + d + '</span><span class="cdots">' + dots + '</span></button>';
+    }
+    return html;
+  }
+  function calItemHTML(e){
+    var tags = "";
+    if (e.cat) tags += '<i class="cat ' + diagClass(e.sec || "") + '">' + esc(e.cat) + '</i>';
+    tags += '<i class="badge k-' + esc(e.kind) + '">' + esc(KIND_LABEL[e.kind] || "일정") + '</i>';
+    if (e.note) tags += '<i class="ci-note">' + esc(e.note) + '</i>';
+    var inner = '<span class="ci-time">' + esc(e.time || "—") + '</span>' +
+      '<span class="ci-main"><span class="ci-title">' + esc(e.title) + '</span>' +
+      '<span class="ci-tags">' + tags + '</span></span>';
+    if (e.url){
+      return '<a class="cal-item k-' + esc(e.kind) + '" href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' +
+        inner + '<span class="ci-go" aria-hidden="true">' + ICONS.link + '</span></a>';
+    }
+    return '<div class="cal-item k-' + esc(e.kind) + '">' + inner + '</div>';
+  }
+  function calDayHTML(){
+    var c = calConf();
+    var evs = calEvents(calSel);
+    document.getElementById("calDayLabel").innerHTML =
+      esc(calDateLabel(calSel)) + (c && calSel === c.today ? '<em>오늘</em>' : '');
+    document.getElementById("calDayCount").textContent = evs.length ? evs.length + "건" : "일정 없음";
+    var html = evs.length ? evs.map(calItemHTML).join("") : '<p class="cal-empty">이 날은 잡힌 일정이 없어요.</p>';
+    var rs = calRoutines(calSel);
+    if (rs.length){
+      html += '<div class="cal-routines"><p class="cr-h">이 요일의 정기 루틴</p>' + rs.map(function(r){
+        return '<a class="cal-routine" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="cr-time">' + esc(r.time) + '</span><span class="cr-label">' + esc(r.label) + '</span>' +
+          '<span class="cr-go" aria-hidden="true">' + ICONS.link + '</span></a>';
+      }).join("") + '</div>';
+    }
+    document.getElementById("calList").innerHTML = html;
+  }
+  function selectCalDate(ds){
+    calSel = ds;
+    document.getElementById("calGrid").innerHTML = calGridHTML();
+    calDayHTML();
+  }
+  function openCal(){
+    var c = calConf();
+    if (!c){ toast("달력 데이터가 아직 없어요"); return; }
+    calSel = c.today || todayISO();
+    document.getElementById("calTitle").textContent = c.monthLabel || (c.month + " 달력");
+    document.getElementById("calSub").textContent =
+      "일정 " + ((c.events || []).length) + "건 · 항목을 누르면 노션 페이지로 열려요";
+    document.getElementById("calGrid").innerHTML = calGridHTML();
+    calDayHTML();
+    var scroll = document.getElementById("calScroll");
+    if (scroll) scroll.scrollTop = 0;
+    lastCalFocus = document.activeElement;
+    var m = document.getElementById("calModal");
+    m.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(function(){ m.classList.add("on"); });
+    setTimeout(function(){ var x = document.getElementById("calClose"); if (x) x.focus(); }, 80);
+  }
+  function closeCal(){
+    var m = document.getElementById("calModal");
+    if (!m || m.hidden) return;
+    m.classList.remove("on");
+    m.hidden = true;
+    document.body.style.overflow = "";
+    if (lastCalFocus && lastCalFocus.focus){ try { lastCalFocus.focus(); } catch(e){} }
+  }
+
   function toggleCheck(id){
     checks[id] = !checks[id];
     try { localStorage.setItem(LS_CHECK, JSON.stringify(checks)); } catch(e){}
@@ -845,8 +1099,21 @@ a{color:inherit; text-decoration:none}
     if (warn){ w.textContent = warn.text; w.className = "outfit-warn" + (warn.cls ? " " + warn.cls : ""); w.hidden = false; }
     else { w.hidden = true; w.textContent = ""; }
   }
+  function applyWxFallback(){
+    var w = DATA && DATA.meta && DATA.meta.weather ? DATA.meta.weather : null;
+    if (!w || !w.fallback || !w.fallback.length) return false;
+    w.fallback.forEach(function(f, i){ setWxRow(i, f.icon || "🌡️", f.hi, f.lo); });
+    var wx = document.getElementById("wx");
+    if (wx){ wx.classList.remove("err"); wx.setAttribute("title", (w.place || "개봉동") + " · 최고/최저 예보"); }
+    var f0 = w.fallback[0];
+    var note = f0.note || "";
+    var warn = note.indexOf("비") >= 0 ? { cls: "", text: "☂️ " + note + " — 우산 챙기세요" } : null;
+    setOutfit(outfitFor(f0.hi, f0.lo), warn);
+    return true;
+  }
   function loadWeather(){
     var wx = document.getElementById("wx"); if (!wx) return;
+    applyWxFallback();
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function(){ try { if (ctrl) ctrl.abort(); } catch(e){} }, 9000);
     fetch(WX_URL, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
@@ -866,6 +1133,7 @@ a{color:inherit; text-decoration:none}
       })
       .catch(function(){
         clearTimeout(timer);
+        if (applyWxFallback()) return;
         wx.classList.add("err");
         setOutfit("날씨를 못 불러와 기온을 확인하고 겉옷을 골라 주세요", null);
       });
@@ -1161,8 +1429,17 @@ a{color:inherit; text-decoration:none}
     var chk = ev.target.closest("[data-chk]");
     if (chk) toggleCheck(chk.dataset.chk);
   });
+  document.getElementById("datePill").addEventListener("click", openCal);
+  document.getElementById("calClose").addEventListener("click", closeCal);
+  document.getElementById("calModal").addEventListener("click", function(ev){
+    if (ev.target.closest("[data-calclose]")) { closeCal(); return; }
+    var cell = ev.target.closest("[data-cdate]");
+    if (cell) selectCalDate(cell.dataset.cdate);
+  });
   document.addEventListener("keydown", function(ev){
     if (ev.key === "Escape" || ev.key === "Esc"){
+      var cm = document.getElementById("calModal");
+      if (cm && !cm.hidden) { closeCal(); return; }
       var m = document.getElementById("pinModal");
       if (m && !m.hidden) closePin();
     }
