@@ -1086,7 +1086,16 @@ a.cal-item:active{background:#F4F6F8}
     if (!calMonth) calMonth = calConf().month;
     calMonth = calMonthAdd(calMonth, delta);
     var c = calConf();
-    calSel = (calMonth === (c.today || "").slice(0, 7)) ? c.today : (calMonth + "-01");
+    if (calMonth === (c.today || "").slice(0, 7)){
+      calSel = c.today;
+    } else {
+      /* 그 달의 첫 일정이 있는 날을 기본 선택, 없으면 1일 */
+      var first = null;
+      (c.events || []).forEach(function(e){
+        if (e.date && e.date.slice(0, 7) === calMonth && (!first || e.date < first)) first = e.date;
+      });
+      calSel = first || (calMonth + "-01");
+    }
     paintCalHead();
     document.getElementById("calGrid").innerHTML = calGridHTML();
     calDayHTML();
