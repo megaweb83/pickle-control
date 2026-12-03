@@ -312,6 +312,8 @@ a{color:inherit; text-decoration:none}
 .date{font-size:12px; color:#9AA3AD; font-weight:600}
 .badge{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800; padding:4px 9px; border-radius:7px; letter-spacing:-0.01em}
 .badge i{width:5px; height:5px; border-radius:50%; display:block}
+.badge.r{background:#FDECEC; color:#C22741}
+.badge.r i{background:#E5484D}
 .badge.g{background:var(--green-bg); color:var(--green)}
 .badge.g i{background:#2FCB8B}
 .badge.y{background:var(--yellow-bg); color:var(--yellow)}
@@ -376,7 +378,18 @@ a{color:inherit; text-decoration:none}
 
 /* ── 12월 달력 팝업 ── */
 .cal-sheet{max-width:520px; max-height:88vh}
-.cal-sheet .sheet-head{padding:15px 16px 12px; background:#fff}
+.cal-sheet .sheet-head{padding:15px 14px 12px; background:#fff; gap:8px}
+.cal-navbtn{
+  flex:none; width:34px; height:34px; border-radius:50%; background:#F2F4F6; color:#4E5968;
+  font-size:19px; font-weight:800; line-height:1; display:flex; align-items:center; justify-content:center;
+  transition:background .12s ease, transform .1s ease;
+}
+.cal-navbtn:active{transform:scale(.92); background:#E5E8EC}
+.cal-navbtn[disabled]{opacity:.32}
+.cal-sheet .sheet-t h3 .cal-cnt{
+  display:inline-block; margin-left:6px; padding:2px 7px; border-radius:7px; vertical-align:2px;
+  background:#EEF2F7; color:#6B7684; font-size:10.5px; font-weight:800; letter-spacing:-.01em;
+}
 .cal-scroll{flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; background:#fff}
 .cal-wrap{padding:12px 13px 13px}
 .cal-dow{display:grid; grid-template-columns:repeat(7,1fr); gap:2px; margin-bottom:5px}
@@ -404,10 +417,23 @@ a{color:inherit; text-decoration:none}
 .cal-cell.is-today.has-ev{background:#EFFBF3}
 .cal-cell.is-today .cn{color:#0C9A66}
 .cal-cell.is-today::after{content:""; position:absolute; inset:0; border:1.5px solid #A7DE97; border-radius:11px; pointer-events:none}
-.cal-cell.is-sel{background:#191F28}
-.cal-cell.is-sel .cn{color:#fff}
+.cal-cell.is-holiday .cn{color:#dc2626}
+/* 선택한 날 = 진한 배경 + 흰 글씨 (is-today·has-ev·sun/sat·holiday 보다 항상 우선) */
+.cal-cell.is-sel,
+.cal-cell.is-sel.has-ev,
+.cal-cell.is-sel.sun,
+.cal-cell.is-sel.sat,
+.cal-cell.is-sel.is-holiday,
+.cal-cell.is-today.is-sel,
+.cal-cell.is-today.is-sel.has-ev{background:#111827}
+.cal-cell.is-sel .cn,
+.cal-cell.is-sel.sun .cn,
+.cal-cell.is-sel.sat .cn,
+.cal-cell.is-sel.is-holiday .cn,
+.cal-cell.is-today.is-sel .cn{color:#ffffff; font-weight:800}
 .cal-cell.is-sel .cd{box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
-.cal-cell.is-sel::after{border-color:#191F28}
+.cal-cell.is-sel::after{border-color:#111827}
+.cal-cell.is-today.is-sel::after{border-color:#111827}
 .cal-cell:active{transform:scale(.94)}
 .cal-legend{display:flex; flex-wrap:wrap; gap:10px; padding:10px 3px 2px; font-size:10.5px; font-weight:700; color:#96A0AA; letter-spacing:-.01em}
 .cal-legend i{width:6px; height:6px; border-radius:50%; display:inline-block; margin-right:4px; vertical-align:1px}
@@ -415,6 +441,10 @@ a{color:inherit; text-decoration:none}
 .cal-day-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:13px 17px 8px}
 .cal-day-head b{font-size:14px; font-weight:800; letter-spacing:-.02em}
 .cal-day-head b em{font-style:normal; font-size:11px; font-weight:800; color:#0C9A66; margin-left:5px; vertical-align:1px}
+.cal-day-head b em.hol{color:#dc2626}
+.cal-holbar{display:flex; align-items:center; gap:6px; margin:0 17px 8px; padding:8px 11px; border-radius:10px; background:#FEF2F2; color:#dc2626; font-size:12px; font-weight:800; letter-spacing:-.01em}
+.badge.gcal{background:#EEF2F7; color:#5A6472; font-weight:800}
+.gcal-pill{display:inline-flex; align-items:center; padding:2px 6px; border-radius:6px; background:#EFF3F8; color:#5A6472; font-size:10px; font-weight:800; letter-spacing:-.01em; white-space:nowrap}
 .cal-day-head span{font-size:11px; font-weight:700; color:#9AA3AD; flex:none}
 .cal-list{padding:0 12px 16px}
 .cal-item{
@@ -627,17 +657,18 @@ a.cal-item:active{background:#F4F6F8}
     <div class="modal-back" data-calclose="1"></div>
     <div class="sheet cal-sheet" role="dialog" aria-modal="true" aria-labelledby="calTitle">
       <div class="sheet-head">
-        <div class="sheet-ico" aria-hidden="true">🗓️</div>
+        <button class="cal-navbtn" id="calPrev" aria-label="이전 달">‹</button>
         <div class="sheet-t">
           <h3 id="calTitle">2026년 12월</h3>
-          <p id="calSub">날짜를 누르면 그날 할 일과 이슈가 보여요</p>
+          <p id="calSub">구글 캘린더 연동됨 · 항목을 누르면 노션 페이지로 열려요</p>
         </div>
+        <button class="cal-navbtn" id="calNext" aria-label="다음 달">›</button>
         <button class="sheet-x" id="calClose" aria-label="달력 닫기">×</button>
       </div>
       <div class="cal-scroll" id="calScroll">
         <div class="cal-wrap">
           <div class="cal-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
-          <div class="cal-grid" id="calGrid" role="grid" aria-label="2026년 12월 달력"></div>
+          <div class="cal-grid" id="calGrid" role="grid" aria-label="월간 달력"></div>
           <div class="cal-legend" aria-hidden="true">
             <span><i class="cd k-deadline"></i>마감</span>
             <span><i class="cd k-todo"></i>할 일</span>
@@ -730,7 +761,7 @@ a.cal-item:active{background:#F4F6F8}
     var green=0, yellow=0, sched=0, todo=0;
     DATA.items.forEach(function(it){
       if (it.status === "green") green++;
-      if (it.status === "yellow") yellow++;
+      if (it.status === "yellow" || it.status === "red") yellow++;
       if (it.date) sched++;
       if (it.check) todo++;
     });
@@ -739,7 +770,7 @@ a.cal-item:active{background:#F4F6F8}
   function visible(it){
     var t = state.tab;
     if (t === "green" && it.status !== "green") return false;
-    if (t === "yellow" && it.status !== "yellow") return false;
+    if (t === "yellow" && it.status !== "yellow" && it.status !== "red") return false;
     if (t === "schedule" && !it.date) return false;
     if (t === "todo" && !it.check) return false;
     if (state.q){
@@ -758,12 +789,13 @@ a.cal-item:active{background:#F4F6F8}
   };
 
   function rowHTML(it){
-    var badgeCls = it.status === "green" ? "g" : it.status === "yellow" ? "y" : "b";
+    var badgeCls = it.status === "green" ? "g" : it.status === "yellow" ? "y" : it.status === "red" ? "r" : "b";
     var dd = it.date ? dday(it.date) : null;
     var meta = '<span class="cat ' + diagClass(it.sec) + '">' + esc(it.cat) + '</span>';
     if (dd) meta += '<span class="date">' + esc(dd) + ' · ' + esc(it.meta || "") + '</span>';
     else if (it.meta) meta += '<span class="date">' + esc(it.meta) + '</span>';
     meta += '<span class="badge ' + badgeCls + '"><i></i>' + esc(it.badge) + '</span>';
+    if (it.gcal) meta += '<span class="gcal-pill" title="구글 캘린더에도 등록됨">📅 캘린더</span>';
 
     var chk = it.check
       ? '<button class="chk' + (checks[it.id] ? " done" : "") + '" data-chk="' + it.id + '" aria-label="확인 완료 표시" aria-pressed="' + (checks[it.id] ? "true" : "false") + '"></button>'
@@ -937,10 +969,11 @@ a.cal-item:active{background:#F4F6F8}
     render();
   }
   /* ── 12월 달력 팝업 ── */
-  var calSel = null, lastCalFocus = null;
+  var calSel = null, lastCalFocus = null, calMonth = null;
   var KIND_LABEL = { done: "완료", todo: "할 일", deadline: "마감", issue: "확인·심사", schedule: "일정" };
 
   function calConf(){ return DATA && DATA.calendar ? DATA.calendar : null; }
+  function calHols(){ var c = calConf(); return (c && c.holidays) || {}; }
   function todayISO(){
     var n = new Date();
     return n.getFullYear() + "-" + pad2(n.getMonth() + 1) + "-" + pad2(n.getDate());
@@ -949,12 +982,24 @@ a.cal-item:active{background:#F4F6F8}
     var d = new Date(ds + "T00:00:00+09:00");
     return (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + WEEK[d.getDay()] + "요일";
   }
+  /* 달력은 연·원(YYYY-MM) 기준으로 어느 달이든 그린다. */
+  function calMonthLabel(ms){ return ms.slice(0, 4) + "년 " + (+ms.slice(5, 7)) + "월"; }
+  function calMonthAdd(ms, delta){
+    var y = +ms.slice(0, 4), m = +ms.slice(5, 7) + delta;
+    y += Math.floor((m - 1) / 12);
+    m = ((m - 1) % 12 + 12) % 12 + 1;
+    return y + "-" + pad2(m);
+  }
   function calEvents(ds){
     var c = calConf(); if (!c || !c.events) return [];
     return c.events.filter(function(e){ return e.date === ds; }).sort(function(a, b){
       var ta = a.time || "99:99", tb = b.time || "99:99";
       return ta === tb ? 0 : (ta < tb ? -1 : 1);
     });
+  }
+  function calMonthCount(ms){
+    var c = calConf(); if (!c || !c.events) return 0;
+    return c.events.filter(function(e){ return e.date && e.date.slice(0, 7) === ms; }).length;
   }
   function calRoutines(ds){
     var c = calConf(); if (!c || !c.routines) return [];
@@ -963,24 +1008,28 @@ a.cal-item:active{background:#F4F6F8}
   }
   function calGridHTML(){
     var c = calConf(); if (!c) return "";
-    var y = +c.month.slice(0, 4), mo = +c.month.slice(5, 7);
+    var ms = calMonth || c.month;
+    var y = +ms.slice(0, 4), mo = +ms.slice(5, 7);
     var lead = new Date(y, mo - 1, 1).getDay();
     var days = new Date(y, mo, 0).getDate();
-    var html = "", i, d, ds, evs, cls, dots, dow;
+    var hols = calHols();
+    var html = "", i, d, ds, evs, cls, dots, dow, hol;
     for (i = 0; i < lead; i++) html += '<span class="cal-cell is-empty" aria-hidden="true"></span>';
     for (d = 1; d <= days; d++){
-      ds = c.month + "-" + pad2(d);
+      ds = ms + "-" + pad2(d);
       evs = calEvents(ds);
+      hol = hols[ds];
       cls = "cal-cell";
       dow = (lead + d - 1) % 7;
       if (dow === 0) cls += " sun";
       if (dow === 6) cls += " sat";
+      if (hol) cls += " is-holiday";
       if (evs.length) cls += " has-ev";
       if (ds === c.today) cls += " is-today";
       if (ds === calSel) cls += " is-sel";
       dots = "";
       for (i = 0; i < evs.length && i < 3; i++) dots += '<i class="cd k-' + esc(evs[i].kind) + '"></i>';
-      html += '<button type="button" class="' + cls + '" role="gridcell" data-cdate="' + ds + '" aria-label="' + calDateLabel(ds) + ' · 일정 ' + evs.length + '건"' +
+      html += '<button type="button" class="' + cls + '" role="gridcell" data-cdate="' + ds + '" aria-label="' + calDateLabel(ds) + (hol ? " · " + esc(hol) : '') + ' · 일정 ' + evs.length + '건"' +
         ' aria-selected="' + (ds === calSel ? "true" : "false") + '">' +
         '<span class="cn">' + d + '</span><span class="cdots">' + dots + '</span></button>';
     }
@@ -990,6 +1039,7 @@ a.cal-item:active{background:#F4F6F8}
     var tags = "";
     if (e.cat) tags += '<i class="cat ' + diagClass(e.sec || "") + '">' + esc(e.cat) + '</i>';
     tags += '<i class="badge k-' + esc(e.kind) + '">' + esc(KIND_LABEL[e.kind] || "일정") + '</i>';
+    if (e.gcal) tags += '<i class="badge gcal" title="구글 캘린더에도 등록된 일정">📅 캘린더</i>';
     if (e.note) tags += '<i class="ci-note">' + esc(e.note) + '</i>';
     var inner = '<span class="ci-time">' + esc(e.time || "—") + '</span>' +
       '<span class="ci-main"><span class="ci-title">' + esc(e.title) + '</span>' +
@@ -1003,8 +1053,10 @@ a.cal-item:active{background:#F4F6F8}
   function calDayHTML(){
     var c = calConf();
     var evs = calEvents(calSel);
+    var hol = calHols()[calSel];
     document.getElementById("calDayLabel").innerHTML =
-      esc(calDateLabel(calSel)) + (c && calSel === c.today ? '<em>오늘</em>' : '');
+      esc(calDateLabel(calSel)) + (c && calSel === c.today ? '<em>오늘</em>' : '') +
+      (hol ? '<em class="hol">' + esc(hol) + '</em>' : '');
     document.getElementById("calDayCount").textContent = evs.length ? evs.length + "건" : "일정 없음";
     var html = evs.length ? evs.map(calItemHTML).join("") : '<p class="cal-empty">이 날은 잡힌 일정이 없어요.</p>';
     var rs = calRoutines(calSel);
@@ -1017,18 +1069,36 @@ a.cal-item:active{background:#F4F6F8}
     }
     document.getElementById("calList").innerHTML = html;
   }
+  function paintCalHead(){
+    var c = calConf();
+    var ms = calMonth || (c && c.month) || "";
+    document.getElementById("calTitle").innerHTML =
+      esc(calMonthLabel(ms)) + '<span class="cal-cnt">' + calMonthCount(ms) + '건</span>';
+    document.getElementById("calSub").textContent =
+      "구글 캘린더 연동됨 · 항목을 누르면 노션 페이지로 열려요";
+  }
   function selectCalDate(ds){
     calSel = ds;
     document.getElementById("calGrid").innerHTML = calGridHTML();
     calDayHTML();
   }
+  function shiftCalMonth(delta){
+    if (!calMonth) calMonth = calConf().month;
+    calMonth = calMonthAdd(calMonth, delta);
+    var c = calConf();
+    calSel = (calMonth === (c.today || "").slice(0, 7)) ? c.today : (calMonth + "-01");
+    paintCalHead();
+    document.getElementById("calGrid").innerHTML = calGridHTML();
+    calDayHTML();
+    var scroll = document.getElementById("calScroll");
+    if (scroll) scroll.scrollTop = 0;
+  }
   function openCal(){
     var c = calConf();
     if (!c){ toast("달력 데이터가 아직 없어요"); return; }
+    calMonth = c.month;
     calSel = c.today || todayISO();
-    document.getElementById("calTitle").textContent = c.monthLabel || (c.month + " 달력");
-    document.getElementById("calSub").textContent =
-      "일정 " + ((c.events || []).length) + "건 · 항목을 누르면 노션 페이지로 열려요";
+    paintCalHead();
     document.getElementById("calGrid").innerHTML = calGridHTML();
     calDayHTML();
     var scroll = document.getElementById("calScroll");
@@ -1431,6 +1501,8 @@ a.cal-item:active{background:#F4F6F8}
   });
   document.getElementById("datePill").addEventListener("click", openCal);
   document.getElementById("calClose").addEventListener("click", closeCal);
+  document.getElementById("calPrev").addEventListener("click", function(){ shiftCalMonth(-1); });
+  document.getElementById("calNext").addEventListener("click", function(){ shiftCalMonth(1); });
   document.getElementById("calModal").addEventListener("click", function(ev){
     if (ev.target.closest("[data-calclose]")) { closeCal(); return; }
     var cell = ev.target.closest("[data-cdate]");
@@ -1442,6 +1514,11 @@ a.cal-item:active{background:#F4F6F8}
       if (cm && !cm.hidden) { closeCal(); return; }
       var m = document.getElementById("pinModal");
       if (m && !m.hidden) closePin();
+      return;
+    }
+    var cm2 = document.getElementById("calModal");
+    if (cm2 && !cm2.hidden && (ev.key === "ArrowLeft" || ev.key === "ArrowRight")){
+      shiftCalMonth(ev.key === "ArrowLeft" ? -1 : 1);
     }
   });
 
